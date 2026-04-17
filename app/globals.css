@@ -3,21 +3,79 @@
 @tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: 249 245 238;
+  --surface: 255 251 246;
+  --surface-elevated: 245 238 228;
+  --border: 212 202 190;
+  --foreground: 32 36 42;
+  --muted: 104 112 126;
+  --accent: 54 85 208;
+  --accent-soft: 54 85 208;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  min-width: 320px;
+  background:
+    radial-gradient(circle at top, rgba(54, 85, 208, 0.08), transparent 34%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.24), transparent 35%),
+    rgb(var(--background));
+  color: rgb(var(--foreground));
+  font-family: var(--font-body), sans-serif;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: rgba(54, 85, 208, 0.16);
+  color: rgb(var(--foreground));
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display), sans-serif;
+    letter-spacing: -0.04em;
+  }
+
+  p {
+    margin: 0;
+  }
+}
+
+@layer components {
+  .eyebrow {
+    @apply text-xs uppercase tracking-[0.3em] text-muted;
+  }
+
+  .button-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-accent/15 bg-accent px-5 py-3 text-sm font-medium text-white transition duration-300 hover:-translate-y-0.5 hover:bg-accent-strong;
+  }
+
+  .button-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-border bg-surface px-5 py-3 text-sm font-medium text-foreground transition duration-300 hover:-translate-y-0.5 hover:border-accent/25 hover:bg-white;
+  }
 }
 
 @layer utilities {
