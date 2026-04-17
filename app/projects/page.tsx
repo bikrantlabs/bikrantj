@@ -1,19 +1,48 @@
-import { Container } from "@/components/ui/Container";
+import Link from "next/link";
 
-export default function ProjectsPage() {
+import { Container } from "@/components/ui/Container";
+import { getAllProjects } from "@/lib/projects";
+
+export default async function ProjectsPage() {
+  const projects = await getAllProjects();
+
   return (
     <main className="py-20 sm:py-24">
-      <Container className="space-y-5">
+      <Container className="space-y-10">
         <p className="eyebrow">Projects</p>
-        <h1 className="max-w-3xl font-display text-4xl text-foreground sm:text-5xl">
-          The project index will be powered by local MDX content in the next
-          phase.
-        </h1>
-        <p className="max-w-2xl text-base leading-8 text-foreground/68">
-          The route exists now so the navigation is stable. Next we&apos;ll read
-          project frontmatter from `content/projects` and replace this with a
-          proper editorial grid.
-        </p>
+
+
+        <div className="grid gap-6">
+          {projects.map((project) => (
+            <Link
+              key={project.slug}
+              className="grid gap-4 border-b border-border/70 py-6 transition hover:border-accent/30"
+              href={`/projects/${project.slug}`}
+            >
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-baseline sm:justify-between">
+                <h2 className="font-display text-3xl text-foreground">
+                  {project.title}
+                </h2>
+                <p className="text-xs uppercase tracking-[0.22em] text-muted">
+                  {project.date}
+                </p>
+              </div>
+              <p className="max-w-2xl text-base leading-8 text-foreground/68">
+                {project.description}
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {project.tags.map((tag) => (
+                  <span
+                    key={tag}
+                    className="rounded-full border border-border bg-surface px-3 py-1.5 text-xs uppercase tracking-[0.18em] text-foreground/60"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            </Link>
+          ))}
+        </div>
       </Container>
     </main>
   );
