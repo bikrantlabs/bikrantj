@@ -3,16 +3,16 @@ import { Reveal } from "@/components/ui/Reveal";
 
 const groups = [
   {
-    title: "Design systems",
-    items: ["Token-driven UI", "Type hierarchy", "Layout rhythm"],
+    title: "Utility systems",
+    items: ["Automation scripts", "Developer tools", "Workflow helpers"],
   },
   {
-    title: "Frontend engineering",
-    items: ["Next.js App Router", "TypeScript", "Component architecture"],
-  },
-  {
-    title: "Content systems",
-    items: ["MDX authoring", "Case-study structure", "Static generation"],
+    title: "Core engineering",
+    items: [
+      "TypeScript systems",
+      "Modular architecture",
+      "Reusable logic design",
+    ],
   },
 ];
 
@@ -21,13 +21,14 @@ export function Skills() {
     <section className="py-16 sm:py-24">
       <Container className="grid gap-10 border-t border-border/80 pt-12 lg:grid-cols-[0.72fr_1.28fr]">
         <Reveal className="space-y-4">
-          <p className="eyebrow">Skills and stack</p>
+          <p className="eyebrow">What I bring</p>
           <h2 className="font-display text-3xl leading-tight text-foreground sm:text-4xl">
-            I care about how systems look, read, and age.
+            I enjoy building small utilities, tools, and systems that run behind
+            the scenes and make things work.
           </h2>
         </Reveal>
 
-        <div className="grid gap-8 md:grid-cols-3">
+        <div className="grid gap-8 md:grid-cols-2">
           {groups.map((group, index) => (
             <Reveal
               key={group.title}

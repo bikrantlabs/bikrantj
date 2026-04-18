@@ -16,15 +16,14 @@ export function FeaturedProjects({ projects }: FeaturedProjectsProps) {
       <Container className="space-y-10">
         <Reveal className="grid gap-6 border-b border-border/80 pb-8 lg:grid-cols-[minmax(0,1fr)_minmax(280px,0.42fr)] lg:items-end">
           <div className="space-y-4">
-            <p className="eyebrow">Featured projects</p>
+            <p className="eyebrow">Selected work</p>
             <h2 className="max-w-3xl font-display text-4xl leading-tight text-foreground sm:text-5xl">
-              Selected work with room for process, tradeoffs, and code.
+              A few projects that show how I approach product, interface, and implementation details together.
             </h2>
           </div>
           <p className="max-w-xl text-base leading-8 text-foreground/68">
-            Each project page is written as a small case study, not just a link
-            dump. The system is file-based, so adding a project is as simple as
-            adding one MDX file.
+            I want the work here to read like real project stories, with context, tradeoffs, and the small
+            decisions that usually get lost between design mockups and shipped code.
           </p>
         </Reveal>
 

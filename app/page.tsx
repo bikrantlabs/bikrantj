@@ -6,6 +6,7 @@ import { Skills } from "@/components/home/Skills";
 import { Container } from "@/components/ui/Container";
 import { getAllArticles } from "@/lib/articles";
 import { getAllProjects, getFeaturedProjects } from "@/lib/projects";
+import { siteConfig } from "@/lib/site";
 
 export default async function Home() {
   const [projects, featuredProjects, articles] = await Promise.all([
@@ -17,8 +18,16 @@ export default async function Home() {
 
   return (
     <main className="overflow-hidden">
-      <Hero articleCount={articles.length} projectCount={projects.length} />
-      <FeaturedProjects projects={featuredProjects.length ? featuredProjects : projects.slice(0, 2)} />
+      <Hero
+        articleCount={articles.length}
+        githubUrl={siteConfig.socials.github.href}
+        projectCount={projects.length}
+      />
+      <FeaturedProjects
+        projects={
+          featuredProjects.length ? featuredProjects : projects.slice(0, 2)
+        }
+      />
       <Skills />
       <section className="py-16 sm:py-20">
         <Container className="flex flex-col gap-8 border-t border-border/80 pt-12 sm:flex-row sm:items-end sm:justify-between">
@@ -31,13 +40,23 @@ export default async function Home() {
               <p className="max-w-xl text-base leading-8 text-foreground/68">
                 {latestArticle.description}
               </p>
-            ) : null}
+            ) : (
+              <p className="max-w-xl text-base leading-8 text-foreground/68">
+                I&apos;m using this space for notes on frontend decisions,
+                portfolio building, and the tradeoffs behind the work.
+              </p>
+            )}
           </div>
           <div className="flex flex-wrap gap-3">
             <Link className="button-secondary" href="/about">
-              About page
+              About me
             </Link>
-            <Link className="button-primary" href={latestArticle ? `/articles/${latestArticle.slug}` : "/articles"}>
+            <Link
+              className="button-primary"
+              href={
+                latestArticle ? `/articles/${latestArticle.slug}` : "/articles"
+              }
+            >
               {latestArticle ? "Read latest article" : "Open articles"}
               <span aria-hidden>&#8599;</span>
             </Link>

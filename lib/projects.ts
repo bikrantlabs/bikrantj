@@ -5,7 +5,12 @@ import { cache } from "react";
 import type { ReactNode } from "react";
 import matter from "gray-matter";
 
-import { compileMdx, getSlugFromFilename, readMdxFile, resolveContentPath } from "@/lib/mdx";
+import {
+  compileMdx,
+  getSlugFromFilename,
+  readMdxFile,
+  resolveContentPath,
+} from "@/lib/mdx";
 
 export type ProjectFrontmatter = {
   title: string;
@@ -55,25 +60,26 @@ export const getAllProjects = cache(async (): Promise<ProjectSummary[]> => {
     }),
   );
 
-  return projects.toSorted(
-    (a, b) => +new Date(b.date) - +new Date(a.date),
-  );
+  return projects.toSorted((a, b) => +new Date(b.date) - +new Date(a.date));
 });
 
 export const getFeaturedProjects = cache(async () => {
   const projects = await getAllProjects();
 
-  return projects.filter((project) => project.featured);
+  return projects.filter((project) => project.featured).slice(0, 2);
 });
 
-export const getProjectBySlug = cache(async (slug: string): Promise<ProjectEntry> => {
-  const filePath = path.join(projectsDirectory, `${slug}.mdx`);
-  const source = await readMdxFile(filePath);
-  const { content, frontmatter } = await compileMdx<ProjectFrontmatter>(source);
+export const getProjectBySlug = cache(
+  async (slug: string): Promise<ProjectEntry> => {
+    const filePath = path.join(projectsDirectory, `${slug}.mdx`);
+    const source = await readMdxFile(filePath);
+    const { content, frontmatter } =
+      await compileMdx<ProjectFrontmatter>(source);
 
-  return {
-    slug,
-    content,
-    frontmatter,
-  };
-});
+    return {
+      slug,
+      content,
+      frontmatter,
+    };
+  },
+);
