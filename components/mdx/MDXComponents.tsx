@@ -4,8 +4,14 @@ import Link from "next/link";
 
 import { BlogImage } from "@/components/mdx/BlogImage";
 import { Callout } from "@/components/mdx/Callout";
+import { CodeBlock } from "@/components/mdx/CodeBlock";
 import { Tag } from "@/components/mdx/Tag";
 import { Video } from "@/components/mdx/Video";
+import { resolveLanguageLabel } from "@/lib/language-label";
+
+type MdxPreProps = ComponentPropsWithoutRef<"pre"> & {
+  "data-language"?: string;
+};
 
 function MdxLink(props: ComponentPropsWithoutRef<"a">) {
   const href = props.href ?? "";
@@ -60,12 +66,17 @@ export const mdxComponents = {
       {...props}
     />
   ),
-  pre: (props: ComponentPropsWithoutRef<"pre">) => (
-    <pre
-      className="my-8 overflow-x-auto rounded-[1.5rem] border border-border bg-[#f7f3ed] px-5 py-4 text-sm shadow-glow"
-      {...props}
-    />
-  ),
+  pre: (props: MdxPreProps) => {
+    const dataLanguage =
+      typeof props["data-language"] === "string" ? props["data-language"] : "";
+    const classLanguage =
+      typeof props.className === "string"
+        ? props.className.match(/language-([\w#+-]+)/)?.[1] ?? ""
+        : "";
+    const label = resolveLanguageLabel(dataLanguage || classLanguage);
+
+    return <CodeBlock {...props} label={label} />;
+  },
   code: (props: ComponentPropsWithoutRef<"code">) => (
     props.className ? (
       <code className={props.className} {...props} />

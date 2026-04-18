@@ -38,7 +38,7 @@ The final goal is a page that feels closer to a polished article than to a READM
 
 I used <Tag>MDX</Tag> for local authoring and <Tag>App Router</Tag> for route-level rendering, so new projects can be published by adding one file to the repository.
 
-```tsx
+```ts
 export async function generateStaticParams() {
   const projects = await getAllProjects();
 

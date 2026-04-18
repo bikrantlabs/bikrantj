@@ -3,6 +3,7 @@ import { DM_Sans, JetBrains_Mono, Syne } from "next/font/google";
 
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
+import { getAbsoluteUrl, siteConfig } from "@/lib/site";
 
 import "./globals.css";
 
@@ -25,25 +26,32 @@ const mono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://example.com"),
+  metadataBase: new URL(siteConfig.url),
   title: {
-    default: "Bikrant Portfolio",
-    template: "%s | Bikrant Portfolio",
+    default: siteConfig.title,
+    template: `%s | ${siteConfig.name}`,
   },
-  description:
-    "A design-forward developer portfolio built with Next.js, focused on thoughtful product work and MDX-authored project stories.",
+  description: siteConfig.description,
   openGraph: {
-    title: "Bikrant Portfolio",
-    description:
-      "A design-forward developer portfolio built with Next.js and structured for rich project storytelling.",
-    siteName: "Bikrant Portfolio",
+    title: siteConfig.title,
+    description: siteConfig.description,
+    siteName: siteConfig.name,
     type: "website",
+    url: siteConfig.url,
+    images: [
+      {
+        url: getAbsoluteUrl(siteConfig.ogImage),
+        width: 1200,
+        height: 630,
+        alt: siteConfig.title,
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Bikrant Portfolio",
-    description:
-      "A design-forward developer portfolio built with Next.js and structured for rich project storytelling.",
+    title: siteConfig.title,
+    description: siteConfig.description,
+    images: [getAbsoluteUrl(siteConfig.ogImage)],
   },
 };
 

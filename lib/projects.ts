@@ -2,6 +2,7 @@ import path from "node:path";
 import { promises as fs } from "node:fs";
 
 import { cache } from "react";
+import type { ReactNode } from "react";
 import matter from "gray-matter";
 
 import { compileMdx, getSlugFromFilename, readMdxFile, resolveContentPath } from "@/lib/mdx";
@@ -21,6 +22,12 @@ export type ProjectFrontmatter = {
 
 export type ProjectSummary = ProjectFrontmatter & {
   slug: string;
+};
+
+export type ProjectEntry = {
+  slug: string;
+  content: ReactNode;
+  frontmatter: ProjectFrontmatter;
 };
 
 const projectsDirectory = resolveContentPath("projects");
@@ -59,7 +66,7 @@ export const getFeaturedProjects = cache(async () => {
   return projects.filter((project) => project.featured);
 });
 
-export const getProjectBySlug = cache(async (slug: string) => {
+export const getProjectBySlug = cache(async (slug: string): Promise<ProjectEntry> => {
   const filePath = path.join(projectsDirectory, `${slug}.mdx`);
   const source = await readMdxFile(filePath);
   const { content, frontmatter } = await compileMdx<ProjectFrontmatter>(source);

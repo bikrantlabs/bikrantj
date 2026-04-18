@@ -8,6 +8,7 @@ import { Container } from "@/components/ui/Container";
 import { MdxProse } from "@/components/ui/MdxProse";
 import { Reveal } from "@/components/ui/Reveal";
 import { getAllProjects, getProjectBySlug } from "@/lib/projects";
+import { getAbsoluteUrl } from "@/lib/site";
 
 type ProjectPageProps = {
   params: {
@@ -32,6 +33,24 @@ export async function generateMetadata({
     return {
       title: project.frontmatter.title,
       description: project.frontmatter.description,
+      openGraph: {
+        title: project.frontmatter.title,
+        description: project.frontmatter.description,
+        type: "article",
+        url: getAbsoluteUrl(`/projects/${params.slug}`),
+        images: [
+          {
+            url: getAbsoluteUrl(project.frontmatter.cover),
+            alt: project.frontmatter.title,
+          },
+        ],
+      },
+      twitter: {
+        card: "summary_large_image",
+        title: project.frontmatter.title,
+        description: project.frontmatter.description,
+        images: [getAbsoluteUrl(project.frontmatter.cover)],
+      },
     };
   } catch {
     return {};

@@ -1,36 +1,100 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Bikrant Portfolio
 
-## Getting Started
+A light-themed Next.js portfolio built around local MDX content for projects and articles.
 
-First, run the development server:
+## Stack
+
+- Next.js 14 App Router
+- TypeScript
+- Tailwind CSS
+- MDX via `next-mdx-remote/rsc`
+- `rehype-pretty-code` for code highlighting
+- `framer-motion` for lightweight reveals
+- `pnpm` for package management
+
+## Local Development
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+pnpm install
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Content Authoring
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Projects live in `content/projects`.
+Articles live in `content/articles`.
 
-## Learn More
+Each file is a local `.mdx` document with frontmatter at the top.
 
-To learn more about Next.js, take a look at the following resources:
+### Project frontmatter
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```mdx
+---
+title: "Project Title"
+description: "Short summary used in cards and metadata."
+date: "2026-04-18"
+status: "live"
+tags: ["Next.js", "TypeScript"]
+cover: "/images/projects/example-cover.svg"
+video: "/videos/example-demo.mp4"
+liveUrl: "https://example.com"
+githubUrl: "https://github.com/you/example"
+featured: true
+---
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Article frontmatter
 
-## Deploy on Vercel
+```mdx
+---
+title: "Article Title"
+description: "Short summary used in listings and metadata."
+date: "2026-04-18"
+tags: ["MDX", "Writing"]
+---
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## MDX Components
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+You can use these components directly inside any `.mdx` file:
+
+- `<Callout type="info" />`
+- `<BlogImage src="" alt="" caption="" />`
+- `<Video src="" title="" />`
+- `<Tag>Label</Tag>`
+
+Standard markdown also works:
+
+- fenced code blocks
+- lists
+- blockquotes
+- links
+- images
+
+## Adding a New Project
+
+1. Add media under `public/images/projects` or `public/videos`.
+2. Create a new file in `content/projects`, for example `my-project.mdx`.
+3. Fill in the frontmatter.
+4. Write the case study in MDX.
+5. Run `pnpm dev` and review the page locally.
+
+## Adding a New Article
+
+1. Create a new file in `content/articles`.
+2. Add article frontmatter.
+3. Write the body in MDX.
+4. Review locally with `pnpm dev`.
+
+## Build
+
+```bash
+pnpm build
+pnpm start
+```
+
+## Deployment
+
+Set `NEXT_PUBLIC_SITE_URL` in production so metadata, sitemap, and robots output use the correct domain.

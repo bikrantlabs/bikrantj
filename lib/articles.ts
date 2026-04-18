@@ -2,6 +2,7 @@ import path from "node:path";
 import { promises as fs } from "node:fs";
 
 import { cache } from "react";
+import type { ReactNode } from "react";
 import matter from "gray-matter";
 
 import { compileMdx, getSlugFromFilename, readMdxFile, resolveContentPath } from "@/lib/mdx";
@@ -15,6 +16,12 @@ export type ArticleFrontmatter = {
 
 export type ArticleSummary = ArticleFrontmatter & {
   slug: string;
+};
+
+export type ArticleEntry = {
+  slug: string;
+  content: ReactNode;
+  frontmatter: ArticleFrontmatter;
 };
 
 const articlesDirectory = resolveContentPath("articles");
@@ -47,7 +54,7 @@ export const getAllArticles = cache(async (): Promise<ArticleSummary[]> => {
   );
 });
 
-export const getArticleBySlug = cache(async (slug: string) => {
+export const getArticleBySlug = cache(async (slug: string): Promise<ArticleEntry> => {
   const filePath = path.join(articlesDirectory, `${slug}.mdx`);
   const source = await readMdxFile(filePath);
   const { content, frontmatter } = await compileMdx<ArticleFrontmatter>(source);

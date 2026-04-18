@@ -1,0 +1,19 @@
+<svg width="1200" height="630" viewBox="0 0 1200 630" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="630" fill="#F8F4EC"/>
+  <rect x="46" y="46" width="1108" height="538" rx="34" fill="#FFFCF7" stroke="#D4CABE" stroke-width="2"/>
+  <circle cx="940" cy="168" r="114" fill="#3655D0" fill-opacity="0.12"/>
+  <circle cx="1038" cy="242" r="62" fill="#D6834F" fill-opacity="0.18"/>
+  <rect x="104" y="118" width="126" height="26" rx="13" fill="#E9EEF8"/>
+  <rect x="104" y="178" width="526" height="128" rx="24" fill="#F4EEE4"/>
+  <rect x="104" y="178" width="526" height="128" rx="24" fill="url(#paint0_linear_20_5)"/>
+  <path d="M112 199H622V285H112V199Z" fill="none"/>
+  <text fill="#20242A" xml:space="preserve" style="white-space: pre" font-family="Arial, sans-serif" font-size="72" font-weight="700" letter-spacing="-0.06em"><tspan x="104" y="394.145">Bikrant</tspan></text>
+  <text fill="#5A6474" xml:space="preserve" style="white-space: pre" font-family="Arial, sans-serif" font-size="26" letter-spacing="0.12em"><tspan x="108" y="452.352">DESIGN-LED ENGINEER</tspan></text>
+  <text fill="#2D333B" xml:space="preserve" style="white-space: pre" font-family="Arial, sans-serif" font-size="34" letter-spacing="-0.03em"><tspan x="104" y="531.129">Frontend systems, editorial portfolios, and </tspan><tspan x="104" y="573.129">MDX-authored project storytelling.</tspan></text>
+  <defs>
+    <linearGradient id="paint0_linear_20_5" x1="104" y1="178" x2="630" y2="306" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#3655D0" stop-opacity="0.05"/>
+      <stop offset="1" stop-color="#D6834F" stop-opacity="0.1"/>
+    </linearGradient>
+  </defs>
+</svg>

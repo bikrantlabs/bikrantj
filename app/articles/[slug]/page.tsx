@@ -6,6 +6,7 @@ import { Container } from "@/components/ui/Container";
 import { MdxProse } from "@/components/ui/MdxProse";
 import { Reveal } from "@/components/ui/Reveal";
 import { getAllArticles, getArticleBySlug } from "@/lib/articles";
+import { getAbsoluteUrl, siteConfig } from "@/lib/site";
 
 type ArticlePageProps = {
   params: {
@@ -30,6 +31,24 @@ export async function generateMetadata({
     return {
       title: article.frontmatter.title,
       description: article.frontmatter.description,
+      openGraph: {
+        title: article.frontmatter.title,
+        description: article.frontmatter.description,
+        type: "article",
+        url: getAbsoluteUrl(`/articles/${params.slug}`),
+        images: [
+          {
+            url: getAbsoluteUrl(siteConfig.ogImage),
+            alt: article.frontmatter.title,
+          },
+        ],
+      },
+      twitter: {
+        card: "summary_large_image",
+        title: article.frontmatter.title,
+        description: article.frontmatter.description,
+        images: [getAbsoluteUrl(siteConfig.ogImage)],
+      },
     };
   } catch {
     return {};
@@ -43,7 +62,7 @@ export default async function ArticleDetailPage({ params }: ArticlePageProps) {
     return (
       <main className="py-16 sm:py-20">
         <Container className="max-w-prose space-y-10">
-          <Reveal as="section" className="space-y-5 border-b border-border/80 pb-8">
+          <Reveal className="space-y-5 border-b border-border/80 pb-8">
             <p className="eyebrow">Article</p>
             <h1 className="font-display text-4xl leading-tight text-foreground sm:text-5xl">
               {article.frontmatter.title}

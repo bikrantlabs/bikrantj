@@ -11,10 +11,7 @@ type ProjectCardProps = {
 
 export function ProjectCard({ project }: ProjectCardProps) {
   return (
-    <div
-      as="article"
-      className="group grid gap-5 rounded-[2rem] border border-border bg-surface p-4 shadow-glow transition duration-300 hover:-translate-y-1 hover:border-accent/30"
-    >
+    <div className="group grid gap-5 rounded-[2rem] border border-border bg-surface p-4 shadow-glow transition duration-300 hover:-translate-y-1 hover:border-accent/30">
       <Link
         className="overflow-hidden rounded-[1.5rem] border border-border bg-white"
         href={`/projects/${project.slug}`}

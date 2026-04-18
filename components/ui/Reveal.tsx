@@ -8,26 +8,17 @@ type RevealProps = {
   children: ReactNode;
   className?: string;
   delay?: number;
-  as?: "div" | "section" | "article";
 };
 
 export function Reveal({
   children,
   className,
   delay = 0,
-  as = "div",
 }: RevealProps) {
   const prefersReducedMotion = useReducedMotion();
 
-  const Component =
-    as === "section"
-      ? motion.section
-      : as === "article"
-        ? motion.article
-        : motion.div;
-
   return (
-    <Component
+    <motion.div
       className={className}
       initial={prefersReducedMotion ? undefined : { opacity: 0, y: 22 }}
       transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1], delay }}
@@ -35,6 +26,6 @@ export function Reveal({
       whileInView={prefersReducedMotion ? undefined : { opacity: 1, y: 0 }}
     >
       {children}
-    </Component>
+    </motion.div>
   );
 }
