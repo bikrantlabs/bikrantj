@@ -4,15 +4,17 @@ import { FeaturedProjects } from "@/components/home/FeaturedProjects";
 import { Hero } from "@/components/home/Hero";
 import { Skills } from "@/components/home/Skills";
 import { Container } from "@/components/ui/Container";
-import { getAllArticles } from "@/lib/articles";
-import { getAllProjects, getFeaturedProjects } from "@/lib/projects";
+import { getAllArticles } from "@/lib/content/articles";
+import { getAllProjects, getFeaturedProjects } from "@/lib/content/projects";
 import { siteConfig } from "@/lib/site";
+import { getRightNow } from "@/lib/content/right-now";
 
 export default async function Home() {
-  const [projects, featuredProjects, articles] = await Promise.all([
+  const [projects, featuredProjects, articles, rightNow] = await Promise.all([
     getAllProjects(),
     getFeaturedProjects(),
     getAllArticles(),
+    getRightNow(),
   ]);
   const latestArticle = articles[0];
 
@@ -22,6 +24,7 @@ export default async function Home() {
         articleCount={articles.length}
         githubUrl={siteConfig.socials.github.href}
         projectCount={projects.length}
+        rightNow={rightNow}
       />
       <FeaturedProjects
         projects={

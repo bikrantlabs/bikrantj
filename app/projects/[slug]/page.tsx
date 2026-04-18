@@ -7,7 +7,7 @@ import { notFound } from "next/navigation";
 import { Container } from "@/components/ui/Container";
 import { MdxProse } from "@/components/ui/MdxProse";
 import { Reveal } from "@/components/ui/Reveal";
-import { getAllProjects, getProjectBySlug } from "@/lib/projects";
+import { getAllProjects, getProjectBySlug } from "@/lib/content/projects";
 import { getAbsoluteUrl } from "@/lib/site";
 
 type ProjectPageProps = {
@@ -86,7 +86,9 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
                 <dt className="text-[0.7rem] uppercase tracking-[0.25em] text-muted">
                   Status
                 </dt>
-                <dd className="mt-2 capitalize">{project.frontmatter.status}</dd>
+                <dd className="mt-2 capitalize">
+                  {project.frontmatter.status}
+                </dd>
               </div>
               <div>
                 <dt className="text-[0.7rem] uppercase tracking-[0.25em] text-muted">
@@ -94,12 +96,18 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
                 </dt>
                 <dd className="mt-2 flex flex-wrap gap-3">
                   {project.frontmatter.liveUrl ? (
-                    <Link className="text-accent underline underline-offset-4" href={project.frontmatter.liveUrl}>
+                    <Link
+                      className="text-accent underline underline-offset-4"
+                      href={project.frontmatter.liveUrl}
+                    >
                       Live
                     </Link>
                   ) : null}
                   {project.frontmatter.githubUrl ? (
-                    <Link className="text-accent underline underline-offset-4" href={project.frontmatter.githubUrl}>
+                    <Link
+                      className="text-accent underline underline-offset-4"
+                      href={project.frontmatter.githubUrl}
+                    >
                       Code
                     </Link>
                   ) : null}
@@ -108,7 +116,10 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
             </dl>
           </Reveal>
 
-          <Reveal className="overflow-hidden rounded-[2rem] border border-border bg-surface shadow-glow" delay={0.06}>
+          <Reveal
+            className="overflow-hidden rounded-[2rem] border border-border bg-surface shadow-glow"
+            delay={0.06}
+          >
             <Image
               alt={project.frontmatter.title}
               className="h-auto w-full object-cover"
@@ -119,7 +130,10 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
             />
           </Reveal>
 
-          <Reveal className="flex flex-wrap gap-3 border-b border-border/80 pb-8" delay={0.1}>
+          <Reveal
+            className="flex flex-wrap gap-3 border-b border-border/80 pb-8"
+            delay={0.1}
+          >
             {project.frontmatter.tags.map((tag) => (
               <span
                 key={tag}

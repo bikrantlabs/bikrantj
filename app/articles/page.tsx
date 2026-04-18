@@ -2,7 +2,7 @@ import Link from "next/link";
 
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
-import { getAllArticles } from "@/lib/articles";
+import { getAllArticles } from "@/lib/content/articles";
 
 export default async function ArticlesPage() {
   const articles = await getAllArticles();

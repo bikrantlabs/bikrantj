@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ProjectGrid } from "@/components/projects/ProjectGrid";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
-import { getAllProjects } from "@/lib/projects";
+import { getAllProjects } from "@/lib/content/projects";
 
 type ProjectsPageProps = {
   searchParams?: {

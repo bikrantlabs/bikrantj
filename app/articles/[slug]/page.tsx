@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { Container } from "@/components/ui/Container";
 import { MdxProse } from "@/components/ui/MdxProse";
 import { Reveal } from "@/components/ui/Reveal";
-import { getAllArticles, getArticleBySlug } from "@/lib/articles";
+import { getAllArticles, getArticleBySlug } from "@/lib/content/articles";
 import { getAbsoluteUrl, siteConfig } from "@/lib/site";
 
 type ArticlePageProps = {

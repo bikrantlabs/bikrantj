@@ -3,20 +3,20 @@ import Link from "next/link";
 import { Reveal } from "@/components/ui/Reveal";
 import { Container } from "@/components/ui/Container";
 import { GitHubIcon } from "@/components/ui/icons";
-import rightNow from "@/content/right-now.json";
+import { RightNow } from "@/lib/content/right-now";
 type HeroProps = {
   projectCount: number;
   articleCount: number;
   githubUrl: string;
+  rightNow: RightNow;
 };
 
-const highlights = [
-  "Frontend systems that stay readable as they grow.",
-  "Calm, editorial interfaces with enough motion to feel alive.",
-  "Case studies and write-ups that explain decisions, not just outcomes.",
-];
-
-export function Hero({ projectCount, articleCount, githubUrl }: HeroProps) {
+export function Hero({
+  projectCount,
+  articleCount,
+  githubUrl,
+  rightNow,
+}: HeroProps) {
   return (
     <section className="relative isolate overflow-hidden border-b border-border/80">
       <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_12%_18%,rgba(54,85,208,0.16),transparent_24%),radial-gradient(circle_at_88%_22%,rgba(54,85,208,0.08),transparent_22%),linear-gradient(180deg,rgba(255,255,255,0.48),rgba(249,245,238,0.98))]" />

@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-import type { ProjectSummary } from "@/lib/projects";
+import type { ProjectSummary } from "@/lib/content/projects";
 
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
@@ -18,12 +18,14 @@ export function FeaturedProjects({ projects }: FeaturedProjectsProps) {
           <div className="space-y-4">
             <p className="eyebrow">Selected work</p>
             <h2 className="max-w-3xl font-display text-4xl leading-tight text-foreground sm:text-5xl">
-              A few projects that show how I approach product, interface, and implementation details together.
+              A few projects that show how I approach product, interface, and
+              implementation details together.
             </h2>
           </div>
           <p className="max-w-xl text-base leading-8 text-foreground/68">
-            I want the work here to read like real project stories, with context, tradeoffs, and the small
-            decisions that usually get lost between design mockups and shipped code.
+            I want the work here to read like real project stories, with
+            context, tradeoffs, and the small decisions that usually get lost
+            between design mockups and shipped code.
           </p>
         </Reveal>
 

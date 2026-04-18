@@ -1,4 +1,4 @@
-import type { ProjectSummary } from "@/lib/projects";
+import type { ProjectSummary } from "@/lib/content/projects";
 
 import { ProjectCard } from "@/components/projects/ProjectCard";
 

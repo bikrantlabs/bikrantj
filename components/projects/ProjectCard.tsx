@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
-import type { ProjectSummary } from "@/lib/projects";
+import type { ProjectSummary } from "@/lib/content/projects";
 
 import { Reveal } from "@/components/ui/Reveal";
 import { GitHubIcon } from "@/components/ui/icons";
