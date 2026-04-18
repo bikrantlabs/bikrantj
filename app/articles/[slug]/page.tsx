@@ -3,6 +3,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { Container } from "@/components/ui/Container";
+import { MdxProse } from "@/components/ui/MdxProse";
+import { Reveal } from "@/components/ui/Reveal";
 import { getAllArticles, getArticleBySlug } from "@/lib/articles";
 
 type ArticlePageProps = {
@@ -41,7 +43,7 @@ export default async function ArticleDetailPage({ params }: ArticlePageProps) {
     return (
       <main className="py-16 sm:py-20">
         <Container className="max-w-prose space-y-10">
-          <header className="space-y-5 border-b border-border/80 pb-8">
+          <Reveal as="section" className="space-y-5 border-b border-border/80 pb-8">
             <p className="eyebrow">Article</p>
             <h1 className="font-display text-4xl leading-tight text-foreground sm:text-5xl">
               {article.frontmatter.title}
@@ -52,9 +54,9 @@ export default async function ArticleDetailPage({ params }: ArticlePageProps) {
             <p className="text-sm uppercase tracking-[0.22em] text-muted">
               {article.frontmatter.date}
             </p>
-          </header>
+          </Reveal>
 
-          <article className="space-y-6">{article.content}</article>
+          <MdxProse>{article.content}</MdxProse>
         </Container>
       </main>
     );

@@ -5,6 +5,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { Container } from "@/components/ui/Container";
+import { MdxProse } from "@/components/ui/MdxProse";
+import { Reveal } from "@/components/ui/Reveal";
 import { getAllProjects, getProjectBySlug } from "@/lib/projects";
 
 type ProjectPageProps = {
@@ -43,7 +45,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
     return (
       <main className="py-16 sm:py-20">
         <Container className="space-y-10">
-          <div className="grid gap-8 border-b border-border/80 pb-10 lg:grid-cols-[minmax(0,0.95fr)_minmax(280px,0.45fr)] lg:items-end">
+          <Reveal className="grid gap-8 border-b border-border/80 pb-10 lg:grid-cols-[minmax(0,0.95fr)_minmax(280px,0.45fr)] lg:items-end">
             <div className="space-y-6">
               <p className="eyebrow">Project case study</p>
               <h1 className="max-w-4xl text-balance font-display text-4xl leading-none text-foreground sm:text-6xl">
@@ -85,9 +87,9 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
                 </dd>
               </div>
             </dl>
-          </div>
+          </Reveal>
 
-          <div className="overflow-hidden rounded-[2rem] border border-border bg-surface shadow-glow">
+          <Reveal className="overflow-hidden rounded-[2rem] border border-border bg-surface shadow-glow" delay={0.06}>
             <Image
               alt={project.frontmatter.title}
               className="h-auto w-full object-cover"
@@ -96,9 +98,9 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
               src={project.frontmatter.cover}
               width={1920}
             />
-          </div>
+          </Reveal>
 
-          <div className="flex flex-wrap gap-3 border-b border-border/80 pb-8">
+          <Reveal className="flex flex-wrap gap-3 border-b border-border/80 pb-8" delay={0.1}>
             {project.frontmatter.tags.map((tag) => (
               <span
                 key={tag}
@@ -107,11 +109,9 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
                 {tag}
               </span>
             ))}
-          </div>
+          </Reveal>
 
-          <article className="mx-auto max-w-prose space-y-6">
-            {project.content}
-          </article>
+          <MdxProse>{project.content}</MdxProse>
         </Container>
       </main>
     );

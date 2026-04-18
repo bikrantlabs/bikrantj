@@ -76,6 +76,32 @@ img {
   .button-secondary {
     @apply inline-flex items-center justify-center gap-2 rounded-full border border-border bg-surface px-5 py-3 text-sm font-medium text-foreground transition duration-300 hover:-translate-y-0.5 hover:border-accent/25 hover:bg-white;
   }
+
+  .prose-editorial {
+    @apply space-y-6;
+  }
+
+  .prose-editorial > * {
+    @apply mt-0;
+  }
+
+  .prose-editorial > p,
+  .prose-editorial > ul,
+  .prose-editorial > ol,
+  .prose-editorial > blockquote,
+  .prose-editorial > pre,
+  .prose-editorial > figure,
+  .prose-editorial > aside {
+    @apply my-6;
+  }
+
+  .prose-editorial > h2 {
+    @apply mt-14;
+  }
+
+  .prose-editorial > h3 {
+    @apply mt-10;
+  }
 }
 
 @layer utilities {
